@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8f5ed">
+  <title>Emoji Finder</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <aside class="sidebar" aria-label="Emoji categories">
+      <a class="brand" href="#" aria-label="Emoji Finder home">
+        <span class="brand-mark">☺</span>
+        <span>EmojiFinder</span>
+      </a>
+
+      <nav class="category-nav">
+        <button class="category active" data-category="All"><span class="category-icon">✦</span><span>All emojis</span></button>
+        <button class="category" data-category="Smileys"><span class="category-icon">🙂</span><span>Smileys</span></button>
+        <button class="category" data-category="Gestures"><span class="category-icon">👋</span><span>Gestures</span></button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <span class="status-dot"></span>
+        <span>Made for expression</span>
+      </div>
+    </aside>
+
+    <section class="workspace">
+      <header class="topbar">
+        <button class="mobile-menu" aria-label="Open categories">☰</button>
+        <label class="search-box">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15Zm5-2 5 5"/></svg>
+          <input id="searchInput" type="search" placeholder="Search for an emoji..." autocomplete="off">
+        </label>
+        <button class="icon-button" id="shuffleButton" aria-label="Random emoji">↗</button>
+      </header>
+
+      <div class="content">
+        <div class="heading-row">
+          <div>
+            <p class="eyebrow" id="emojiCount">30 emojis</p>
+            <h1 id="pageTitle">Explore emojis</h1>
+          </div>
+        </div>
+
+        <div class="emoji-layout">
+          <div id="emojiGrid" class="emoji-grid" aria-live="polite"></div>
+
+          <aside class="detail-card" id="detailCard" aria-live="polite">
+            <p class="detail-label">Selected emoji</p>
+            <div class="selected-emoji" id="selectedEmoji">😊</div>
+            <h2 id="selectedName">Smiling face</h2>
+            <p id="selectedDescription">A warm, happy face used to show joy, friendliness, or approval.</p>
+            <div class="detail-meta">
+              <span>Category</span>
+              <strong id="selectedCategory">Smileys</strong>
+            </div>
+            <button class="copy-button" id="copyButton">
+              <span>Copy emoji</span>
+              <span class="copy-glyph">⧉</span>
+            </button>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div class="toast" id="toast" role="status">Emoji copied!</div>
+  <script src="script.js"></script>
+</body>
+</html>
